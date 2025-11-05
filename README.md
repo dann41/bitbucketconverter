@@ -1,18 +1,24 @@
-Process:
+# B1 to B0 converter
+
+This is a tool used to manage devices with RF when the Sonoff RF Bridge is not able to learn the code by itself and in raw mode only detects the B1 codes.
+
+The code is based on the original repository: https://github.com/henfri/bitbuckedconverter with some small adjustments regarding python library versions and line detection.
+
+## Pre work
 
 - Run rfraw 177 in your SonOff console
 - Push all your remote (each Button 2-3 times)
-
 - Save everything from the console that happened after rfraw 177 to a file, e.g. console.txt
 
-# How to convert commands
-a) Run `python bitbuckedconverter.py -f console.txt` 
+## Convert commands
+
+Run `python bitbuckedconverter.py -f console.txt` 
 
 Each line of console.txt will be converted into a B0 string and displayed
 
-# How to convert and test commands
+## Convert, send and identify commands
 
-b) Run `python bitbuckedconverter.py -f console.txt -e <IP of your Bridge>`
+Run `python bitbuckedconverter.py -f console.txt -e <IP of your Bridge>`
 
 Each line of console.txt will be converted into a B0 string and send to the Bridge. 
 
